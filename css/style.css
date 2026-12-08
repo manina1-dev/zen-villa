@@ -289,6 +289,10 @@ p { margin: 0 0 1em; }
 .cal-actions, .menu-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 .btn-airbnb { border-color: #ff5a5f; color: #ff5a5f; }
 .btn-airbnb:hover { background: #ff5a5f; color: #fff; border-color: #ff5a5f; }
+.btn-booking { border-color: #003580; color: #003580; }
+.btn-booking:hover { background: #003580; color: #fff; border-color: #003580; }
+.booking-badge svg { color: #003580; }
+.airbnb-badge + .booking-badge { margin-top: 14px; }
 
 /* ---------- Experiences ---------- */
 .exp-sec { padding: 130px 0 120px; }
