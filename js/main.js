@@ -52,7 +52,7 @@
     "nav.availability": "Availability",
     "cal.eyebrow": "Availability & booking",
     "cal.title": "Pick your dates and send a request",
-    "cal.lead": "Tap your arrival and departure date on the calendar. It is updated automatically from our Airbnb calendar.",
+    "cal.lead": "Tap your arrival and departure date on the calendar. It is updated automatically from our Airbnb and Booking.com calendars.",
     "cal.sel": "Your dates",
     "req.in": "Arrival",
     "req.out": "Departure",
