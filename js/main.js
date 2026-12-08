@@ -244,14 +244,19 @@
   const isBooked = (k) => booked.some(([s, e]) => k >= s && k < e); // nights: check-out day stays free
   const freeNight = (d) => d >= today && !isBooked(iso(d));
   const nightsBetween = (x, y) => Math.round((y - x) / 86400000);
+  // Minimum nights for an arrival date (same rule as Airbnb and Booking.com)
+  const minFor = (d) => {
+    const k = iso(d);
+    return C.oneNightUntil && k <= C.oneNightUntil && !(C.oneNightExcept || []).includes(k) ? 1 : MIN_NIGHTS;
+  };
   function canCheckout(d) {
-    if (!selIn || d <= selIn || nightsBetween(selIn, d) < MIN_NIGHTS) return false;
+    if (!selIn || d <= selIn || nightsBetween(selIn, d) < minFor(selIn)) return false;
     for (let x = new Date(selIn); x < d; x.setDate(x.getDate() + 1)) if (!freeNight(x)) return false;
     return true;
   }
   const HINT = {
-    el: { pickIn: "Πατήστε την ημερομηνία άφιξης.", pickOut: "Τώρα πατήστε την ημερομηνία αναχώρησης.", done: "Οι ημερομηνίες σας επιλέχθηκαν. Συμπληρώστε τα στοιχεία σας παρακάτω.", min: "Η ελάχιστη διαμονή είναι " + MIN_NIGHTS + " βράδια.", gap: "Κάποιες από αυτές τις μέρες είναι κλεισμένες. Διαλέξτε άλλη ημερομηνία." },
-    en: { pickIn: "Tap your arrival date.", pickOut: "Now tap your departure date.", done: "Your dates are selected. Fill in your details below.", min: "The minimum stay is " + MIN_NIGHTS + " nights.", gap: "Some of those days are booked. Please choose another date." },
+    el: { pickIn: "Πατήστε την ημερομηνία άφιξης.", pickOut: "Τώρα πατήστε την ημερομηνία αναχώρησης.", done: "Οι ημερομηνίες σας επιλέχθηκαν. Συμπληρώστε τα στοιχεία σας παρακάτω.", min: "Για αυτή την άφιξη η ελάχιστη διαμονή είναι " + MIN_NIGHTS + " βράδια.", gap: "Κάποιες από αυτές τις μέρες είναι κλεισμένες. Διαλέξτε άλλη ημερομηνία." },
+    en: { pickIn: "Tap your arrival date.", pickOut: "Now tap your departure date.", done: "Your dates are selected. Fill in your details below.", min: "The minimum stay for this arrival date is " + MIN_NIGHTS + " nights.", gap: "Some of those days are booked. Please choose another date." },
   };
   const setHint = (k) => { hintKey = k; if (calHint) calHint.textContent = HINT[lang][k]; };
   function perView() { return window.matchMedia("(max-width: 960px)").matches ? 1 : 2; }
@@ -303,7 +308,7 @@
     const d = parseKey(k);
     if (!selIn || selOut) { selIn = d; selOut = null; setHint("pickOut"); }
     else if (canCheckout(d)) { selOut = d; setHint("done"); }
-    else if (d > selIn && nightsBetween(selIn, d) < MIN_NIGHTS) { setHint("min"); return; }
+    else if (d > selIn && nightsBetween(selIn, d) < minFor(selIn)) { setHint("min"); return; }
     else if (freeNight(d)) { selIn = d; setHint("pickOut"); }
     else { setHint("gap"); return; }
     renderCalendar();
