@@ -13,7 +13,7 @@ window.VILLA = {
   instagram: "https://www.instagram.com/zenvillaschinias/",
 
   // Αιτήματα κράτησης από το ημερολόγιο
-  minNights: 1,   // ελάχιστα βράδια διαμονής
+  minNights: 2,   // ελάχιστα βράδια διαμονής
   // Κλειδί Web3Forms (δωρεάν, web3forms.com) για να έρχεται αντίγραφο κάθε αιτήματος στο email
   // αυτόματα. Κενό "" = το αίτημα στέλνεται μόνο μέσω WhatsApp ή του email του επισκέπτη.
   formKey: "",
