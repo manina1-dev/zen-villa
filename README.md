@@ -16,3 +16,7 @@ Domain: `www.zenvilla.gr` (αρχείο `CNAME`). DNS στο easy.gr (nameserver
 Το `.github/workflows/airbnb-calendar.yml` διαβάζει κάθε 3 ώρες το ημερολόγιο του Airbnb και γράφει το `data/availability.json` (μόνο κλεισμένες ημερομηνίες).
 Ο σύνδεσμος iCal του Airbnb μπαίνει ως secret: Settings → Secrets and variables → Actions → `AIRBNB_ICAL_URL`.
 Χειροκίνητος συγχρονισμός: Actions → *Airbnb calendar sync* → *Run workflow*.
+
+## Αιτήματα κράτησης
+Ο επισκέπτης διαλέγει άφιξη/αναχώρηση στο ημερολόγιο, συμπληρώνει τα στοιχεία του και στέλνει το αίτημα με WhatsApp ή email.
+Στο `js/config.js`: `minNights` (ελάχιστα βράδια) και `formKey` (κλειδί Web3Forms, για να έρχεται αυτόματα αντίγραφο κάθε αιτήματος στο email).

@@ -333,3 +333,45 @@ p { margin: 0 0 1em; }
   .around-grid { grid-template-columns: 1fr; }
   .around-item { border-right: 0 !important; padding: 28px 6px; }
 }
+
+/* ---------- Date selection + booking request ---------- */
+.cal-grid .d.pick { cursor: pointer; transition: background .2s, color .2s; }
+.cal-grid .d.pick:hover { background: var(--sand); }
+.cal-grid .d.sel-in, .cal-grid .d.sel-out { background: var(--ink) !important; color: #fff !important; text-decoration: none; }
+.cal-grid .d.sel-mid { background: var(--sand-2) !important; color: var(--ink); text-decoration: none; }
+.lg-sel { background: var(--ink); }
+.cal-hint { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--ink); }
+.req { background: var(--paper); margin-top: 24px; padding: 34px 40px 36px; }
+.req-dates { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 20px; align-items: end; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.req-label { display: block; font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
+.req-dates strong { font-family: var(--serif); font-weight: 300; font-size: 1.25rem; color: var(--ink); }
+.req-clear { background: none; border: 0; border-bottom: 1px solid var(--soft); padding: 2px 0; font: 400 .66rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--soft); cursor: pointer; }
+.req-clear:hover { color: var(--ink); border-color: var(--ink); }
+.req-fields { display: grid; grid-template-columns: 1fr 2fr 1.5fr 2fr; gap: 18px 22px; margin-top: 26px; }
+.req-fields label { display: flex; flex-direction: column; gap: 6px; }
+.req-fields label > span { font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; color: var(--soft); }
+.req-fields input, .req-fields select, .req-fields textarea { font: 300 1rem var(--sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 8px 0; border-radius: 0; outline: none; }
+.req-fields input:focus, .req-fields select:focus, .req-fields textarea:focus { border-color: var(--ink); }
+.req-fields .invalid { border-color: #b4463c; }
+.req-wide { grid-column: 1 / -1; }
+.req-fields textarea { resize: vertical; }
+.req-hp { position: absolute; left: -9999px; }
+.req-note { margin: 22px 0 0; font-size: .82rem; color: var(--soft); }
+.req-error { margin: 12px 0 0; color: #b4463c; font-size: .88rem; }
+.req-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.req-actions button { cursor: pointer; }
+.req-done { margin-top: 26px; padding: 22px 24px; background: var(--sand); }
+.req-done h3 { margin-bottom: .3em; }
+.req-done p { margin: 0; font-family: var(--serif); }
+.avail-alt { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 34px; font-family: var(--serif); font-style: italic; color: var(--soft); }
+@media (max-width: 960px) {
+  .req { padding: 26px 20px 28px; }
+  .req-fields { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .req-dates { grid-template-columns: 1fr 1fr 1fr; }
+  .req-clear { grid-column: 1 / -1; justify-self: start; }
+  .req-dates strong { font-size: 1rem; }
+  .req-fields { grid-template-columns: 1fr; }
+  .req-actions > * { flex: 1 1 100%; }
+}

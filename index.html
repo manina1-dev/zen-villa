@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261124a">
+  <link rel="stylesheet" href="css/style.css?v=20261208a">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23272727'/><text x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23fff' text-anchor='middle'>Z</text></svg>">
 </head>
 <body>
@@ -224,9 +224,9 @@
 
 <section class="cal-sec" id="availability">
   <div class="wrap">
-    <p class="kicker reveal" data-i18n="cal.eyebrow">Διαθεσιμότητα</p>
-    <h2 class="reveal" data-i18n="cal.title">Πότε είναι ελεύθερη η βίλα</h2>
-    <p class="cal-lead reveal" data-i18n="cal.lead">Το ημερολόγιο ενημερώνεται αυτόματα. Βρήκατε ελεύθερες ημερομηνίες; Στείλτε μας μήνυμα για να τις κλείσουμε για εσάς ή κάντε κράτηση στο Airbnb.</p>
+    <p class="kicker reveal" data-i18n="cal.eyebrow">Διαθεσιμότητα & κράτηση</p>
+    <h2 class="reveal" data-i18n="cal.title">Διαλέξτε ημερομηνίες και στείλτε αίτημα</h2>
+    <p class="cal-lead reveal" data-i18n="cal.lead">Πατήστε στο ημερολόγιο την ημερομηνία άφιξης και αναχώρησης. Ενημερώνεται αυτόματα από το ημερολόγιό μας στο Airbnb.</p>
     <div class="cal reveal" id="calendar">
       <div class="cal-nav">
         <button type="button" class="cal-btn" id="calPrev" aria-label="‹">←</button>
@@ -237,13 +237,42 @@
         <div class="cal-legend">
           <span><i class="lg lg-free"></i><span data-i18n="cal.free">Διαθέσιμη</span></span>
           <span><i class="lg lg-booked"></i><span data-i18n="cal.booked">Κλεισμένη</span></span>
+          <span><i class="lg lg-sel"></i><span data-i18n="cal.sel">Οι ημερομηνίες σας</span></span>
         </div>
-        <div class="cal-actions">
-          <a class="btn-dark wa-book" href="#contact" target="_blank" rel="noopener" data-i18n="cal.book">Ρωτήστε για τις ημερομηνίες σας</a>
-          <a class="btn-line airbnb-link" href="#" target="_blank" rel="noopener" data-i18n="cta.airbnb">Κράτηση στο Airbnb</a>
-        </div>
+        <p class="cal-hint" id="calHint"></p>
       </div>
       <p class="cal-updated" id="calUpdated"></p>
+    </div>
+
+    <form class="req reveal" id="req" novalidate>
+      <div class="req-dates">
+        <div><span class="req-label" data-i18n="req.in">Άφιξη</span><strong id="reqIn">—</strong></div>
+        <div><span class="req-label" data-i18n="req.out">Αναχώρηση</span><strong id="reqOut">—</strong></div>
+        <div><span class="req-label" data-i18n="req.nights">Βράδια</span><strong id="reqNights">—</strong></div>
+        <button class="req-clear" id="reqClear" type="button" data-i18n="req.clear">Καθαρισμός</button>
+      </div>
+      <div class="req-fields">
+        <label><span data-i18n="req.guests">Άτομα</span><select name="guests" id="reqGuests"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+        <label><span data-i18n="req.name">Ονοματεπώνυμο</span><input name="name" id="reqName" autocomplete="name" required></label>
+        <label><span data-i18n="req.phone">Τηλέφωνο</span><input name="phone" id="reqPhone" type="tel" autocomplete="tel" required></label>
+        <label><span>Email</span><input name="email" id="reqEmail" type="email" autocomplete="email" required></label>
+        <label class="req-wide"><span data-i18n="req.msg">Μήνυμα (προαιρετικό)</span><textarea name="message" id="reqMsg" rows="3"></textarea></label>
+        <input type="checkbox" name="botcheck" class="req-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </div>
+      <p class="req-note" data-i18n="req.note">Το αίτημα δεν αποτελεί επιβεβαιωμένη κράτηση. Θα σας απαντήσουμε σύντομα με διαθεσιμότητα και τιμή για τις ημερομηνίες σας.</p>
+      <p class="req-error" id="reqError" role="alert" hidden></p>
+      <div class="req-actions">
+        <button class="btn-dark" type="submit" data-via="wa" data-i18n="req.sendWa">Αποστολή στο WhatsApp</button>
+        <button class="btn-line" type="submit" data-via="mail" data-i18n="req.sendMail">Αποστολή με email</button>
+      </div>
+      <div class="req-done" id="reqDone" hidden>
+        <h3 data-i18n="req.thanks">Ευχαριστούμε!</h3>
+        <p data-i18n="req.doneText">Ετοιμάσαμε το μήνυμά σας. Αν άνοιξε το WhatsApp ή το email σας, πατήστε εκεί «Αποστολή». Θα σας απαντήσουμε σύντομα με διαθεσιμότητα και τιμή.</p>
+      </div>
+    </form>
+    <div class="avail-alt reveal">
+      <span data-i18n="req.alt">Ή, αν προτιμάτε:</span>
+      <a class="btn-line btn-airbnb airbnb-link" href="#" target="_blank" rel="noopener"><span data-i18n="cta.airbnb">Κράτηση στο Airbnb</span></a>
     </div>
   </div>
 </section>
@@ -313,7 +342,7 @@
   <button class="lb-btn lb-next" type="button" aria-label="Επόμενη">→</button>
 </div>
 
-<script src="js/config.js?v=20261124a"></script>
-<script src="js/main.js?v=20261124a"></script>
+<script src="js/config.js?v=20261208a"></script>
+<script src="js/main.js?v=20261208a"></script>
 </body>
 </html>
