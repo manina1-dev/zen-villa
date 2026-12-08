@@ -5,6 +5,8 @@
 window.VILLA = {
   // Ο σύνδεσμος της αγγελίας στο Airbnb
   airbnbUrl: "https://www.airbnb.gr/rooms/26647630",
+  // Ο σύνδεσμος της σελίδας στο Booking.com
+  bookingUrl: "https://www.booking.com/hotel/gr/zen-villa-in-schinias.html",
 
   // Στοιχεία επικοινωνίας (αφήστε κενό "" για να κρυφτεί το κουμπί)
   phone: "+30 697 404 6224",

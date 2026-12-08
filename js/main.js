@@ -46,8 +46,8 @@
     "near.3": "Olympic Rowing Centre", "near.4": "Athens and the sights of Attica",
     "loc.address": "Faidras 11, Schinias, 19007 Attica, Greece", "loc.directions": "Get directions",
     "contact.eyebrow": "Book & questions", "contact.title": "Ask us anything!",
-    "contact.lead": "To book or for any question, contact us directly – send us a WhatsApp message, an email or give us a call. If you prefer, you can also book through Airbnb.",
-    "cta.book.direct": "Book & questions", "air.k": "Prefer Airbnb? You can book there too", "air.l": "Book on Airbnb →", "cta.airbnb": "Book on Airbnb",
+    "contact.lead": "To book or for any question, contact us directly – send us a WhatsApp message, an email or give us a call. If you prefer, you can also book through Airbnb or Booking.com.",
+    "cta.book.direct": "Book & questions", "air.k": "Prefer Airbnb? You can book there too", "air.l": "Book on Airbnb →", "cta.airbnb": "Book on Airbnb", "cta.booking": "Book on Booking.com", "bk.k": "Prefer Booking.com? You can book there too", "bk.l": "Book on Booking.com →",
     "footer.addr": "Faidras 11, Schinias, 19007 Attica, Greece",
     "nav.availability": "Availability",
     "cal.eyebrow": "Availability & booking",
@@ -135,6 +135,7 @@
 
   // ---------- Links from config ----------
   document.querySelectorAll(".airbnb-link").forEach((a) => { a.href = C.airbnbUrl || "#"; });
+  document.querySelectorAll(".booking-link").forEach((a) => { if (C.bookingUrl) a.href = C.bookingUrl; else a.remove(); });
   document.querySelectorAll(".contact-phone").forEach((a) => {
     if (!C.phone) return a.remove();
     a.href = "tel:" + C.phone.replace(/\s/g, "");
