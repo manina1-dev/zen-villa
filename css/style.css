@@ -263,7 +263,7 @@ p { margin: 0 0 1em; }
   body { font-size: 14.5px; }
   .wrap { padding: 0 20px; }
   .brand-name { font-size: 1.5rem; }
-  .book-link { padding: 9px 12px; letter-spacing: .16em; font-size: .6rem; }
+  .book-link { padding: 6px 2px; letter-spacing: .1em; font-size: .56rem; max-width: 84px; white-space: normal; text-align: center; line-height: 1.5; }
   .nav-right { gap: 10px; }
   .gallery { grid-template-columns: 1fr 1fr; gap: 6px; }
   .cal { padding: 28px 14px 20px; }
