@@ -1,8 +1,16 @@
 <!doctype html>
-<html lang="el">
+<html lang="el" data-base="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Visitors whose browser is not in Greek go to the English page, unless they chose Greek before.
+    try {
+      var l = localStorage.getItem("lang") || (navigator.language || "el").slice(0, 2).toLowerCase();
+      if (l !== "el" && !/bot|crawl|spider|google|lighthouse|facebookexternalhit/i.test(navigator.userAgent)) location.replace("en/" + location.search + location.hash);
+    } catch (e) {}
+  </script>
+  <script>document.documentElement.classList.add("js");</script>
   <title>Zen Villa Schinias · Ιδιωτική βίλα με πισίνα στον Σχινιά</title>
   <meta name="description" content="Ευρύχωρη ιδιωτική βίλα δύο επιπέδων στον Σχινιά, για έως 12 άτομα, με 5 υπνοδωμάτια, 3 μπάνια, ιδιωτική πισίνα και καταπράσινο κήπο. Pet friendly. Κρατήσεις απευθείας μέσω WhatsApp, email, τηλεφώνου ή μέσω Airbnb.">
   <meta property="og:title" content="Zen Villa Schinias">
@@ -13,344 +21,321 @@
   <meta property="og:locale" content="el_GR">
   <meta property="og:locale:alternate" content="en_GB">
   <link rel="canonical" href="https://www.zenvilla.gr/">
+  <link rel="alternate" hreflang="el" href="https://www.zenvilla.gr/">
+  <link rel="alternate" hreflang="en" href="https://www.zenvilla.gr/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.zenvilla.gr/en/">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Zen Villa Schinias","description":"Spacious two-level private villa in Schinias with private pool and garden, rented as a whole home for up to 12 guests. 5 bedrooms, 3 bathrooms, pet friendly.","url":"https://www.zenvilla.gr/","image":["https://www.zenvilla.gr/images/hero.jpg","https://www.zenvilla.gr/images/aerial.jpg"],"telephone":"+306974046224","email":"zenvillabookings@gmail.com","petsAllowed":true,"numberOfRooms":5,"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Private pool","value":true},{"@type":"LocationFeatureSpecification","name":"Garden","value":true},{"@type":"LocationFeatureSpecification","name":"Fireplace","value":true}],"sameAs":["https://www.instagram.com/zenvillaschinias/","https://www.airbnb.gr/rooms/26647630","https://www.booking.com/hotel/gr/zen-villa-in-schinias.html"],"address":{"@type":"PostalAddress","streetAddress":"Faidras 11","addressLocality":"Schinias","addressRegion":"Attica","postalCode":"19007","addressCountry":"GR"},"geo":{"@type":"GeoCoordinates","latitude":38.1436603,"longitude":24.0092665}}
+  {"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Zen Villa Schinias", "description": "Ευρύχωρη ιδιωτική βίλα δύο επιπέδων στον Σχινιά, για έως 12 άτομα, με 5 υπνοδωμάτια, 3 μπάνια, ιδιωτική πισίνα και καταπράσινο κήπο. Pet friendly. Κρατήσεις απευθείας μέσω WhatsApp, email, τηλεφώνου ή μέσω Airbnb.", "url": "https://www.zenvilla.gr/", "image": ["https://www.zenvilla.gr/images/hero.jpg", "https://www.zenvilla.gr/images/aerial.jpg"], "telephone": "+306974046224", "email": "zenvillabookings@gmail.com", "petsAllowed": true, "numberOfRooms": 5, "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Private pool", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Garden", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Fireplace", "value": true}], "sameAs": ["https://www.instagram.com/zenvillaschinias/", "https://www.airbnb.gr/rooms/26647630", "https://www.booking.com/hotel/gr/zen-villa-in-schinias.html"], "address": {"@type": "PostalAddress", "streetAddress": "Faidras 11", "addressLocality": "Schinias", "addressRegion": "Attica", "postalCode": "19007", "addressCountry": "GR"}, "geo": {"@type": "GeoCoordinates", "latitude": 38.1436603, "longitude": 24.0092665}}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261208f">
+  <link rel="stylesheet" href="css/style.css?v=20270102">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23272727'/><text x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23fff' text-anchor='middle'>Z</text></svg>">
 </head>
 <body>
 
+<a class="skip" href="#about">Μετάβαση στο περιεχόμενο</a>
+
 <header class="nav" id="top">
   <div class="nav-left">
-    <button class="burger" id="menuOpen" type="button" aria-label="Menu"><span></span><span></span></button>
-    <span class="nav-place" data-i18n="nav.place">Σχινιάς, Αττική</span>
+    <button class="burger" id="menuOpen" type="button" aria-label="Μενού"><span></span><span></span></button>
+    <span class="nav-place">Σχινιάς, Αττική</span>
   </div>
-  <a class="brand" href="#top"><span class="brand-name">Zen Villa</span><span class="brand-sub">Schinias</span></a>
+  <a class="brand" href="./"><span class="brand-name">Zen Villa</span><span class="brand-sub">Schinias</span></a>
   <div class="nav-right">
-    <button class="lang" id="langToggle" type="button" aria-label="Change language">EN</button>
-    <a class="book-link" href="#contact" data-i18n="cta.book">Κράτηση & ερωτήσεις</a>
+    <a class="lang" href="en/" data-lang="en" hreflang="en" aria-label="English">EN</a>
+    <a class="book-link" href="#availability">Κράτηση</a>
   </div>
 </header>
 
 <div class="menu" id="menu" hidden>
   <button class="menu-close" id="menuClose" type="button" aria-label="Κλείσιμο">×</button>
   <nav class="menu-links">
-    <a href="#about" data-i18n="nav.about">Η βίλα</a>
-    <a href="#spaces" data-i18n="nav.spaces">Χώροι</a>
-    <a href="#experiences" data-i18n="nav.exp">Εμπειρίες</a>
-    <a href="#gallery" data-i18n="nav.gallery">Φωτογραφίες</a>
-    <a href="#availability" data-i18n="nav.availability">Διαθεσιμότητα</a>
-    <a href="#location" data-i18n="nav.location">Τοποθεσία</a>
-    <a href="#contact" data-i18n="nav.contact">Επικοινωνία</a>
+    <a href="#about">Η βίλα</a>
+    <a href="#availability">Διαθεσιμότητα</a>
+    <a href="#experiences">Εμπειρίες</a>
+    <a href="#spaces">Χώροι</a>
+    <a href="#gallery">Φωτογραφίες</a>
+    <a href="#location">Τοποθεσία</a>
+    <a href="#contact">Επικοινωνία</a>
   </nav>
   <div class="menu-actions">
-    <a class="btn-line menu-book" href="#contact" data-i18n="cta.book.direct">Κράτηση & ερωτήσεις</a>
-    <a class="btn-line airbnb-link" href="#" target="_blank" rel="noopener" data-i18n="cta.airbnb">Κράτηση στο Airbnb</a>
-    <a class="btn-line booking-link" href="#" target="_blank" rel="noopener" data-i18n="cta.booking">Κράτηση στο Booking</a>
+    <a class="btn-dark" href="#availability">Δείτε διαθεσιμότητα</a>
   </div>
 </div>
 
+<main>
 <section class="hero">
-  <div class="hero-bg" style="background-image:url('images/hero.jpg')"></div>
+  <img class="hero-bg" src="images/hero.jpg" alt="Η πισίνα της Zen Villa το σούρουπο, με τα φανάρια αναμμένα" width="1240" height="827" fetchpriority="high">
   <div class="hero-inner">
-    <p class="hero-kicker" data-i18n="hero.eyebrow">Σχινιάς · Αττική</p>
-    <h1 data-i18n="hero.title">Η δική σας βίλα στον Σχινιά</h1>
+    <h1>Η δική σας βίλα στον Σχινιά</h1>
+    <p class="hero-facts">Έως 12 άτομα, 5 υπνοδωμάτια, πισίνα και κήπος μόνο για εσάς.</p>
+    <a class="btn-hero" href="#availability">Δείτε διαθεσιμότητα</a>
   </div>
-  <a class="scroll-cue" href="#about" aria-label="Scroll"><span></span></a>
 </section>
 
 <section class="intro" id="about">
-  <div class="wrap intro-grid">
-    <h2 class="reveal" data-i18n="about.title">Ολόκληρη η βίλα, μόνο για εσάς</h2>
-    <p class="intro-side reveal" data-delay="1" data-i18n="about.p1">Η Zen Villa είναι μια ευρύχωρη ιδιωτική βίλα δύο επιπέδων στον Σχινιά, που ενοικιάζεται αποκλειστικά ολόκληρη, ιδανική για οικογένειες και παρέες έως 12 ατόμων.</p>
-  </div>
-  <figure class="bleed-right reveal-img"><img src="images/gallery/garden-17.jpg" alt="Η πισίνα το βράδυ" loading="lazy"></figure>
-  <div class="wrap narrow">
-    <p class="lead-text reveal" data-i18n="about.p2">Στους δύο ορόφους της θα βρείτε 5 υπνοδωμάτια και 3 μπάνια. Στο ισόγειο, μια πολύ μεγάλη σκεπαστή βεράντα ανοίγει προς τον κήπο – το ιδανικό σημείο για καλοκαιρινά δείπνα και χαλάρωση στη σκιά.</p>
-    <p class="lead-text reveal" data-i18n="about.p3">Οι επισκέπτες απολαμβάνουν την ιδιωτική πισίνα με χώρο ηλιοθεραπείας και έναν καταπράσινο κήπο γεμάτο σκιερά δέντρα και μεσογειακά αρωματικά φυτά.</p>
-    <p class="lead-text reveal" data-i18n="about.p4">Φιλοξενεί έως 12 άτομα (10 στα υπνοδωμάτια και 2 σε χώρο ύπνου στο σαλόνι).</p>
-    <p class="pets-note reveal" data-i18n="about.p5">Pet friendly – τα τετράποδα μέλη της οικογένειας είναι κάτι παραπάνω από ευπρόσδεκτα!</p>
-  </div>
-  <div class="collage">
-    <figure class="col-big reveal-img"><img src="images/gallery/garden-04.jpg" alt="Ο κήπος και η πισίνα από την αιώρα" loading="lazy"></figure>
-    <figure class="col-small reveal-img" data-delay="2"><img src="images/aerial.jpg" alt="Η Zen Villa από ψηλά" loading="lazy"></figure>
-  </div>
-  <div class="stats reveal">
-    <div><b>12</b><span data-i18n="stat.guests">άτομα</span></div>
-    <div><b>5</b><span data-i18n="stat.bedrooms">υπνοδωμάτια</span></div>
-    <div><b>3</b><span data-i18n="stat.baths">μπάνια</span></div>
-    <div><b>1</b><span data-i18n="stat.pool">ιδιωτική πισίνα</span></div>
-  </div>
-</section>
-
-<section class="spaces-sec" id="spaces">
-  <p class="center small-lead reveal" data-i18n="spaces.lead">Δύο όροφοι, ένας κήπος, μία πισίνα.</p>
-  <div class="cards">
-    <article class="card reveal" data-open="ground">
-      <div class="card-img"><img src="images/gallery/ground-01.jpg" alt="" loading="lazy"></div>
-      <div class="card-over"><span class="card-no">01</span><h3 data-i18n="sp.ground.t">Ισόγειο</h3></div>
-      <ul class="card-list">
-        <li data-i18n="sp.ground.1">Σαλόνι με τζάκι και τηλεόραση</li>
-        <li data-i18n="sp.ground.2">Κουζίνα με μπαρ φαγητού</li>
-        <li data-i18n="sp.ground.3">Κύριο υπνοδωμάτιο με ιδιωτικό μπάνιο</li>
-        <li data-i18n="sp.ground.4">Υπνοδωμάτιο 2 (τα κρεβάτια ενώνονται) & μπάνιο 2</li>
-        <li data-i18n="sp.ground.5">Καναπές-κρεβάτι για 2 στο σαλόνι</li>
-      </ul>
-      <button class="btn-line" type="button" data-open="ground" data-i18n="sp.more">Φωτογραφίες</button>
-    </article>
-    <article class="card reveal" data-delay="1" data-open="garden">
-      <div class="card-img"><img src="images/gallery/garden-05.jpg" alt="" loading="lazy"></div>
-      <div class="card-over"><span class="card-no">02</span><h3 data-i18n="sp.garden.t">Κήπος & πισίνα</h3></div>
-      <ul class="card-list">
-        <li data-i18n="sp.garden.1">Ιδιωτική πισίνα με χώρο ηλιοθεραπείας</li>
-        <li data-i18n="sp.garden.2">Πολύ μεγάλη σκεπαστή βεράντα</li>
-        <li data-i18n="sp.garden.3">Υπαίθρια τραπεζαρία κάτω από τη μουριά</li>
-        <li data-i18n="sp.garden.4">Αιώρα και πέργκολα δίπλα στην πισίνα</li>
-        <li data-i18n="sp.garden.5">Σκιερά δέντρα και μεσογειακά αρωματικά φυτά</li>
-      </ul>
-      <button class="btn-line" type="button" data-open="garden" data-i18n="sp.more">Φωτογραφίες</button>
-    </article>
-    <article class="card reveal" data-delay="2" data-open="first">
-      <div class="card-img"><img src="images/gallery/first-01.jpg" alt="" loading="lazy"></div>
-      <div class="card-over"><span class="card-no">03</span><h3 data-i18n="sp.first.t">Πρώτος όροφος</h3></div>
-      <ul class="card-list">
-        <li data-i18n="sp.first.1">Υπνοδωμάτιο 3 με μπαλκόνι προς τον κήπο</li>
-        <li data-i18n="sp.first.2">Υπνοδωμάτια 4 και 5</li>
-        <li data-i18n="sp.first.3">Δύο κρεβάτια σε κάθε υπνοδωμάτιο</li>
-        <li data-i18n="sp.first.4">Μπάνιο 3 με ντουζιέρα και μπανιέρα</li>
-      </ul>
-      <button class="btn-line" type="button" data-open="first" data-i18n="sp.more">Φωτογραφίες</button>
-    </article>
-  </div>
-</section>
-
-<section class="band">
-  <div class="band-bg" style="background-image:url('images/gallery/garden-19.jpg')"></div>
-  <span class="band-circle reveal"></span>
-  <nav class="band-links">
-    <a href="#experiences" class="reveal"><small data-i18n="band.k1">εμπειρίες</small><span data-i18n="band.l1">Μια μέρα στη βίλα</span></a>
-    <a href="#availability" class="reveal" data-delay="1"><small data-i18n="band.k2">ημερολόγιο</small><span data-i18n="band.l2">Διαθεσιμότητα</span></a>
-    <a href="#location" class="reveal" data-delay="2"><small data-i18n="band.k3">περιοχή</small><span data-i18n="band.l3">Τι θα βρείτε κοντά</span></a>
-  </nav>
-</section>
-
-<section class="exp-sec" id="experiences">
-  <div class="wrap exp-head">
-    <p class="kicker reveal" data-i18n="exp.eyebrow">Εμπειρίες</p>
-    <h2 class="reveal" data-i18n="exp.title">Μια μέρα στη Zen Villa</h2>
-    <p class="exp-lead reveal" data-i18n="exp.lead">Δεν είναι μόνο ένα μέρος για να μείνετε. Είναι ο τρόπος που περνάει η μέρα: αργά, στη σκιά, με την παρέα σας και τη θάλασσα δίπλα.</p>
-  </div>
-  <div class="moments">
-    <article class="moment moment-left">
-      <figure class="moment-img reveal-img"><img src="images/gallery/garden-13.jpg" alt="" loading="lazy"></figure>
-      <div class="moment-text">
-        <span class="moment-no reveal">01</span>
-        <p class="kicker reveal" data-i18n="exp.m1.w">Πρωί</p>
-        <h3 class="reveal" data-i18n="exp.m1.t">Πρωινό κάτω από τη μουριά</h3>
-        <p class="reveal" data-i18n="exp.m1.d">Ξυπνήστε χωρίς βιασύνη και στρώστε το πρωινό στο μεγάλο τραπέζι κάτω από τη μουριά. Φρέσκος καφές, φρούτα και η δροσιά του κήπου πριν ζεστάνει η μέρα.</p>
-      </div>
-    </article>
-    <article class="moment moment-right">
-      <figure class="moment-img reveal-img"><img src="images/gallery/garden-05.jpg" alt="" loading="lazy"></figure>
-      <div class="moment-text">
-        <span class="moment-no reveal">02</span>
-        <p class="kicker reveal" data-i18n="exp.m2.w">Μεσημέρι</p>
-        <h3 class="reveal" data-i18n="exp.m2.t">Βουτιές στη δική σας πισίνα</h3>
-        <p class="reveal" data-i18n="exp.m2.d">Η πισίνα είναι μόνο για την παρέα σας. Ξαπλώστρες στον ήλιο, σκιά κάτω από την πέργκολα και βουτιές όποτε θέλετε, χωρίς άλλους επισκέπτες.</p>
-      </div>
-    </article>
-    <article class="moment moment-left">
-      <figure class="moment-img reveal-img"><img src="images/gallery/garden-11.jpg" alt="" loading="lazy"></figure>
-      <div class="moment-text">
-        <span class="moment-no reveal">03</span>
-        <p class="kicker reveal" data-i18n="exp.m3.w">Απόγευμα</p>
-        <h3 class="reveal" data-i18n="exp.m3.t">Η ώρα της αιώρας</h3>
-        <p class="reveal" data-i18n="exp.m3.d">Ένα βιβλίο στην αιώρα, ένας υπνάκος στη σκιά ή μια βόλτα με τα πόδια ως τον Εθνικό Δρυμό και την παραλία του Σχινιά. Και μην ξεχάσετε τη φλούδα του καρπουζιού για τη χελώνα του κήπου!</p>
-      </div>
-    </article>
-    <article class="moment moment-right">
-      <figure class="moment-img reveal-img"><img src="images/gallery/garden-19.jpg" alt="" loading="lazy"></figure>
-      <div class="moment-text">
-        <span class="moment-no reveal">04</span>
-        <p class="kicker reveal" data-i18n="exp.m4.w">Βράδυ</p>
-        <h3 class="reveal" data-i18n="exp.m4.t">Δείπνο κάτω από τα φανάρια</h3>
-        <p class="reveal" data-i18n="exp.m4.d">Όταν πέφτει ο ήλιος, ο κήπος φωτίζεται. Μαγειρέψτε στην πλήρως εξοπλισμένη κουζίνα και στρώστε το τραπέζι στη σκεπαστή βεράντα ή κάτω από τα φανάρια, για μεγάλα καλοκαιρινά τραπέζια με όλη την παρέα.</p>
-      </div>
-    </article>
-    <article class="moment moment-left">
-      <figure class="moment-img reveal-img"><img src="images/gallery/garden-15.jpg" alt="" loading="lazy"></figure>
-      <div class="moment-text">
-        <span class="moment-no reveal">05</span>
-        <p class="kicker reveal" data-i18n="exp.m5.w">Νύχτα</p>
-        <h3 class="reveal" data-i18n="exp.m5.t">Ένα ποτήρι κρασί δίπλα στο νερό</h3>
-        <p class="reveal" data-i18n="exp.m5.d">Η πισίνα φωτισμένη, ησυχία και ο ουρανός του Σχινιά. Το καλύτερο σημείο για να κλείσει η μέρα – και τον χειμώνα, δίπλα στο τζάκι του σαλονιού.</p>
-      </div>
-    </article>
-  </div>
-  <div class="wrap around">
-    <p class="kicker reveal" data-i18n="exp.around.k">Γύρω από τη βίλα</p>
-    <h3 class="around-title reveal" data-i18n="exp.around.t">Θάλασσα, φύση και ιστορία</h3>
-    <div class="around-grid">
-      <div class="around-item reveal"><span>01</span><h4 data-i18n="exp.a1.t">Οι παραλίες του Σχινιά</h4><p data-i18n="exp.a1.d">Μια από τις μεγαλύτερες αμμουδιές της Αττικής, με πεύκα ως το κύμα, ρηχά νερά για τα παιδιά και σημεία για windsurf και kitesurf.</p></div>
-      <div class="around-item reveal" data-delay="1"><span>02</span><h4 data-i18n="exp.a2.t">Ο Εθνικός Δρυμός</h4><p data-i18n="exp.a2.d">Πευκόδασος, υγρότοπος και πουλιά. Ιδανικός για περπάτημα, τρέξιμο και ποδήλατο, λίγα βήματα από τη βίλα.</p></div>
-      <div class="around-item reveal" data-delay="2"><span>03</span><h4 data-i18n="exp.a3.t">Ολυμπιακό Κωπηλατοδρόμιο</h4><p data-i18n="exp.a3.d">Ο χώρος των Ολυμπιακών Αγώνων του 2004 – για πρωινό περπάτημα ή τρέξιμο δίπλα στο νερό.</p></div>
-      <div class="around-item reveal"><span>04</span><h4 data-i18n="exp.a4.t">Μαραθώνας & Ραμνούς</h4><p data-i18n="exp.a4.d">Ο Τύμβος του Μαραθώνα, το Μουσείο Μαραθωνίου Δρόμου και ο αρχαιολογικός χώρος του Ραμνούντα, κοντά στη βίλα.</p></div>
-      <div class="around-item reveal" data-delay="1"><span>05</span><h4 data-i18n="exp.a5.t">Ψαροταβέρνες στη θάλασσα</h4><p data-i18n="exp.a5.d">Φρέσκο ψάρι και μεζέδες με θέα, στον Σχινιά και στα γύρω παραθαλάσσια χωριά.</p></div>
-      <div class="around-item reveal" data-delay="2"><span>06</span><h4 data-i18n="exp.a6.t">Μια μέρα στην Αθήνα</h4><p data-i18n="exp.a6.d">Η Ακρόπολη, η Πλάκα και τα μουσεία της Αθήνας είναι μια εύκολη ημερήσια εκδρομή από τη βίλα.</p></div>
+  <div class="intro-grid">
+    <figure class="intro-img reveal-img"><img src="images/gallery/garden-01.jpg" alt="Η Zen Villa με την ανθισμένη βουκαμβίλια" width="1240" height="827" loading="lazy"></figure>
+    <div class="intro-text">
+      <h2 class="reveal">Ολόκληρη η βίλα, μόνο για εσάς</h2>
+      <p class="reveal">Στους δύο ορόφους της θα βρείτε 5 υπνοδωμάτια και 3 μπάνια. Στο ισόγειο, μια πολύ μεγάλη σκεπαστή βεράντα ανοίγει προς τον κήπο – το ιδανικό σημείο για καλοκαιρινά δείπνα και χαλάρωση στη σκιά.</p>
+      <p class="reveal">Οι επισκέπτες απολαμβάνουν την ιδιωτική πισίνα με χώρο ηλιοθεραπείας και έναν καταπράσινο κήπο γεμάτο σκιερά δέντρα και μεσογειακά αρωματικά φυτά.</p>
+      <p class="reveal">Φιλοξενεί έως 12 άτομα (10 στα υπνοδωμάτια και 2 σε χώρο ύπνου στο σαλόνι).</p>
+      <p class="pets-note reveal">Pet friendly – τα τετράποδα μέλη της οικογένειας είναι κάτι παραπάνω από ευπρόσδεκτα!</p>
     </div>
-  </div>
-</section>
-
-<section class="quote-sec">
-  <figure class="quote-img reveal-img"><img src="images/gallery/garden-15.jpg" alt="Βράδυ στην πισίνα" loading="lazy"></figure>
-  <blockquote class="quote reveal" data-delay="1" data-i18n="quote">Αργά πρωινά στη σκιά της μουριάς, βουτιές στην πισίνα και βραδινά τραπέζια κάτω από τα φανάρια.</blockquote>
-</section>
-
-<section class="gallery-sec" id="gallery">
-  <div class="wrap">
-    <p class="kicker reveal" data-i18n="gallery.eyebrow">Φωτογραφίες</p>
-    <h2 class="reveal" data-i18n="gallery.title">Μια ματιά στη Zen Villa</h2>
-    <div class="tabs reveal" role="tablist">
-      <button type="button" role="tab" data-tab="garden" data-i18n="tab.garden">Κήπος & πισίνα</button>
-      <button type="button" role="tab" data-tab="ground" data-i18n="tab.ground">Ισόγειο</button>
-      <button type="button" role="tab" data-tab="first" data-i18n="tab.first">Πρώτος όροφος</button>
-    </div>
-    <div class="gallery" id="galleryGrid"></div>
   </div>
 </section>
 
 <section class="cal-sec" id="availability">
   <div class="wrap">
-    <p class="kicker reveal" data-i18n="cal.eyebrow">Διαθεσιμότητα & κράτηση</p>
-    <h2 class="reveal" data-i18n="cal.title">Διαλέξτε ημερομηνίες και στείλτε αίτημα</h2>
-    <p class="cal-lead reveal" data-i18n="cal.lead">Πατήστε στο ημερολόγιο την ημερομηνία άφιξης και αναχώρησης. Ενημερώνεται αυτόματα από τα ημερολόγιά μας στο Airbnb και στο Booking.</p>
+    <h2 class="reveal">Διαλέξτε ημερομηνίες και στείλτε αίτημα</h2>
+    <p class="cal-lead reveal">Πατήστε στο ημερολόγιο την ημερομηνία άφιξης και αναχώρησης. Ενημερώνεται αυτόματα από τα ημερολόγιά μας στο Airbnb και στο Booking.</p>
     <div class="cal reveal" id="calendar">
       <div class="cal-nav">
-        <button type="button" class="cal-btn" id="calPrev" aria-label="‹">←</button>
-        <button type="button" class="cal-btn" id="calNext" aria-label="›">→</button>
+        <button type="button" class="cal-btn" id="calPrev" aria-label="Προηγούμενοι μήνες">←</button>
+        <button type="button" class="cal-btn" id="calNext" aria-label="Επόμενοι μήνες">→</button>
       </div>
       <div class="cal-months" id="calMonths"></div>
       <div class="cal-foot">
         <div class="cal-legend">
-          <span><i class="lg lg-free"></i><span data-i18n="cal.free">Διαθέσιμη</span></span>
-          <span><i class="lg lg-booked"></i><span data-i18n="cal.booked">Κλεισμένη</span></span>
-          <span><i class="lg lg-sel"></i><span data-i18n="cal.sel">Οι ημερομηνίες σας</span></span>
+          <span><i class="lg lg-free"></i><span>Διαθέσιμη</span></span>
+          <span><i class="lg lg-booked"></i><span>Κλεισμένη</span></span>
+          <span><i class="lg lg-sel"></i><span>Οι ημερομηνίες σας</span></span>
         </div>
-        <p class="cal-hint" id="calHint"></p>
+        <p class="cal-hint" id="calHint" aria-live="polite"></p>
       </div>
       <p class="cal-updated" id="calUpdated"></p>
     </div>
 
     <form class="req reveal" id="req" novalidate>
       <div class="req-dates">
-        <div><span class="req-label" data-i18n="req.in">Άφιξη</span><strong id="reqIn">—</strong></div>
-        <div><span class="req-label" data-i18n="req.out">Αναχώρηση</span><strong id="reqOut">—</strong></div>
-        <div><span class="req-label" data-i18n="req.nights">Βράδια</span><strong id="reqNights">—</strong></div>
-        <button class="req-clear" id="reqClear" type="button" data-i18n="req.clear">Καθαρισμός</button>
+        <div><span class="req-label">Άφιξη</span><strong id="reqIn">—</strong></div>
+        <div><span class="req-label">Αναχώρηση</span><strong id="reqOut">—</strong></div>
+        <div><span class="req-label">Βράδια</span><strong id="reqNights">—</strong></div>
+        <button class="req-clear" id="reqClear" type="button">Καθαρισμός</button>
       </div>
       <div class="req-fields">
-        <label><span data-i18n="req.guests">Άτομα</span><select name="guests" id="reqGuests"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
-        <label><span data-i18n="req.name">Ονοματεπώνυμο</span><input name="name" id="reqName" autocomplete="name" required></label>
-        <label><span data-i18n="req.phone">Τηλέφωνο</span><input name="phone" id="reqPhone" type="tel" autocomplete="tel" required></label>
+        <label><span>Άτομα</span><select name="guests" id="reqGuests"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+        <label><span>Ονοματεπώνυμο</span><input name="name" id="reqName" autocomplete="name" required></label>
+        <label><span>Τηλέφωνο</span><input name="phone" id="reqPhone" type="tel" autocomplete="tel" required></label>
         <label><span>Email</span><input name="email" id="reqEmail" type="email" autocomplete="email" required></label>
-        <label class="req-wide"><span data-i18n="req.msg">Μήνυμα (προαιρετικό)</span><textarea name="message" id="reqMsg" rows="3"></textarea></label>
+        <label class="req-wide"><span>Μήνυμα (προαιρετικό)</span><textarea name="message" id="reqMsg" rows="3"></textarea></label>
         <input type="checkbox" name="botcheck" class="req-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       </div>
-      <p class="req-note" data-i18n="req.note">Το αίτημα δεν αποτελεί επιβεβαιωμένη κράτηση. Θα σας απαντήσουμε σύντομα με διαθεσιμότητα και τιμή για τις ημερομηνίες σας.</p>
+      <p class="req-note">Το αίτημα δεν αποτελεί επιβεβαιωμένη κράτηση. Θα σας απαντήσουμε σύντομα με διαθεσιμότητα και τιμή για τις ημερομηνίες σας.</p>
       <p class="req-error" id="reqError" role="alert" hidden></p>
       <div class="req-actions">
-        <button class="btn-dark" type="submit" data-via="wa" data-i18n="req.sendWa">Αποστολή στο WhatsApp</button>
-        <button class="btn-line" type="submit" data-via="mail" data-i18n="req.sendMail">Αποστολή με email</button>
+        <button class="btn-dark" type="submit" data-via="wa">Αποστολή στο WhatsApp</button>
+        <button class="btn-line" type="submit" data-via="mail">Αποστολή με email</button>
       </div>
       <div class="req-done" id="reqDone" hidden>
-        <h3 data-i18n="req.thanks">Ευχαριστούμε!</h3>
-        <p data-i18n="req.doneText">Ετοιμάσαμε το μήνυμά σας. Αν άνοιξε το WhatsApp ή το email σας, πατήστε εκεί «Αποστολή». Θα σας απαντήσουμε σύντομα με διαθεσιμότητα και τιμή.</p>
+        <h3>Ευχαριστούμε!</h3>
+        <p>Ετοιμάσαμε το μήνυμά σας. Αν άνοιξε το WhatsApp ή το email σας, πατήστε εκεί «Αποστολή». Θα σας απαντήσουμε σύντομα με διαθεσιμότητα και τιμή.</p>
       </div>
     </form>
     <div class="avail-alt reveal">
-      <span data-i18n="req.alt">Ή, αν προτιμάτε:</span>
-      <a class="btn-line btn-airbnb airbnb-link" href="#" target="_blank" rel="noopener"><span data-i18n="cta.airbnb">Κράτηση στο Airbnb</span></a>
-      <a class="btn-line btn-booking booking-link" href="#" target="_blank" rel="noopener"><span data-i18n="cta.booking">Κράτηση στο Booking</span></a>
+      <span>Ή, αν προτιμάτε:</span>
+      <a class="btn-line btn-airbnb airbnb-link" href="#" target="_blank" rel="noopener">Κράτηση στο Airbnb</a>
+      <a class="btn-line btn-booking booking-link" href="#" target="_blank" rel="noopener">Κράτηση στο Booking</a>
     </div>
   </div>
 </section>
 
-<section class="loc-sec" id="location">
-  <h2 class="loc-title reveal" data-i18n="loc.big">Σχινιάς</h2>
-  <div class="loc-grid">
-    <figure class="loc-img reveal-img"><img src="images/villa-view.jpg" alt="Η Zen Villa με τις βουκαμβίλιες" loading="lazy"></figure>
-    <div class="loc-text">
-      <p class="loc-sub reveal" data-i18n="loc.title">Ησυχία, θάλασσα και φύση</p>
-      <p class="reveal" data-i18n="loc.p1">Η βίλα βρίσκεται σε μια ήσυχη γειτονιά, σε απόσταση περπατήματος από τον Εθνικό Δρυμό του Σχινιά, το Ολυμπιακό Κωπηλατοδρόμιο και μερικές από τις καλύτερες παραλίες της Αττικής.</p>
-      <p class="reveal" data-i18n="loc.p2">Είναι το ιδανικό μέρος για να χαλαρώσετε στις διακοπές σας ή για να το κάνετε βάση και να εξερευνήσετε τα αξιοθέατα της Αθήνας και της γύρω περιοχής.</p>
-      <ul class="near reveal">
-        <li data-i18n="near.1">Εθνικός Δρυμός Σχινιά</li>
-        <li data-i18n="near.2">Παραλίες του Σχινιά</li>
-        <li data-i18n="near.3">Ολυμπιακό Κωπηλατοδρόμιο</li>
-        <li data-i18n="near.4">Αθήνα και αξιοθέατα της Αττικής</li>
+<section class="day" id="experiences">
+  <div class="day-stage">
+    <div class="day-head">
+      <h2>Μια μέρα στη Zen Villa</h2>
+      <p class="day-lead">Δεν είναι μόνο ένα μέρος για να μείνετε. Είναι ο τρόπος που περνάει η μέρα: αργά, στη σκιά, με την παρέα σας και τη θάλασσα δίπλα.</p>
+    </div>
+    <div class="moments">
+      <article class="moment">
+        <figure class="moment-img"><img src="images/gallery/garden-14.jpg" alt="Το τραπέζι κάτω από τη μουριά" width="1240" height="827" loading="lazy"></figure>
+        <div class="moment-text">
+          <p class="moment-when">Πρωί</p>
+          <h3>Πρωινό κάτω από τη μουριά</h3>
+          <p>Ξυπνήστε χωρίς βιασύνη και στρώστε το πρωινό στο μεγάλο τραπέζι κάτω από τη μουριά. Φρέσκος καφές, φρούτα και η δροσιά του κήπου πριν ζεστάνει η μέρα.</p>
+        </div>
+      </article>
+      <article class="moment">
+        <figure class="moment-img"><img src="images/gallery/garden-05.jpg" alt="Η πισίνα το μεσημέρι" width="1240" height="827" loading="lazy"></figure>
+        <div class="moment-text">
+          <p class="moment-when">Μεσημέρι</p>
+          <h3>Βουτιές στη δική σας πισίνα</h3>
+          <p>Η πισίνα είναι μόνο για την παρέα σας. Ξαπλώστρες στον ήλιο, σκιά κάτω από την πέργκολα και βουτιές όποτε θέλετε, χωρίς άλλους επισκέπτες.</p>
+        </div>
+      </article>
+      <article class="moment">
+        <figure class="moment-img"><img src="images/gallery/garden-12.jpg" alt="Η αιώρα στον κήπο" width="1240" height="827" loading="lazy"></figure>
+        <div class="moment-text">
+          <p class="moment-when">Απόγευμα</p>
+          <h3>Η ώρα της αιώρας</h3>
+          <p>Ένα βιβλίο στην αιώρα, ένας υπνάκος στη σκιά ή μια βόλτα με τα πόδια ως τον Εθνικό Δρυμό και την παραλία του Σχινιά. Και μην ξεχάσετε τη φλούδα του καρπουζιού για τη χελώνα του κήπου!</p>
+        </div>
+      </article>
+      <article class="moment">
+        <figure class="moment-img"><img src="images/gallery/garden-19.jpg" alt="Στρωμένο τραπέζι κάτω από το φανάρι" width="1240" height="827" loading="lazy"></figure>
+        <div class="moment-text">
+          <p class="moment-when">Βράδυ</p>
+          <h3>Δείπνο κάτω από τα φανάρια</h3>
+          <p>Όταν πέφτει ο ήλιος, ο κήπος φωτίζεται. Μαγειρέψτε στην πλήρως εξοπλισμένη κουζίνα και στρώστε το τραπέζι στη σκεπαστή βεράντα ή κάτω από τα φανάρια, για μεγάλα καλοκαιρινά τραπέζια με όλη την παρέα.</p>
+        </div>
+      </article>
+      <article class="moment">
+        <figure class="moment-img"><img src="images/gallery/garden-15.jpg" alt="Η φωτισμένη πισίνα τη νύχτα" width="1240" height="827" loading="lazy"></figure>
+        <div class="moment-text">
+          <p class="moment-when">Νύχτα</p>
+          <h3>Ένα ποτήρι κρασί δίπλα στο νερό</h3>
+          <p>Η πισίνα φωτισμένη, ησυχία και ο ουρανός του Σχινιά. Το καλύτερο σημείο για να κλείσει η μέρα – και τον χειμώνα, δίπλα στο τζάκι του σαλονιού.</p>
+        </div>
+      </article>
+    </div>
+    <div class="day-times" role="group" aria-label="Ώρες της ημέρας" hidden>
+      <button type="button">Πρωί</button>
+      <button type="button">Μεσημέρι</button>
+      <button type="button">Απόγευμα</button>
+      <button type="button">Βράδυ</button>
+      <button type="button">Νύχτα</button>
+    </div>
+  </div>
+</section>
+
+<section class="spaces-sec" id="spaces">
+  <h2 class="center reveal">Δύο όροφοι, ένας κήπος, μία πισίνα</h2>
+  <div class="cards">
+    <article class="card reveal" data-open="ground">
+      <div class="card-img"><img src="images/gallery/ground-01.jpg" alt="Το σαλόνι του ισογείου" loading="lazy"></div>
+      <h3>Ισόγειο</h3>
+      <ul class="card-list">
+        <li>Σαλόνι με τζάκι και τηλεόραση</li>
+        <li>Κουζίνα με μπαρ φαγητού</li>
+        <li>Κύριο υπνοδωμάτιο με ιδιωτικό μπάνιο</li>
+        <li>Υπνοδωμάτιο 2 (τα κρεβάτια ενώνονται) &amp; μπάνιο 2</li>
+        <li>Καναπές-κρεβάτι για 2 στο σαλόνι</li>
       </ul>
-      <a class="btn-line reveal" href="https://www.google.com/maps/dir/?api=1&destination=38.1436603,24.0092665" target="_blank" rel="noopener" data-i18n="loc.directions">Οδηγίες πλοήγησης</a>
+      <button class="btn-line" type="button">Φωτογραφίες</button>
+    </article>
+    <article class="card reveal" data-open="garden">
+      <div class="card-img"><img src="images/gallery/garden-07.jpg" alt="Η πισίνα και ο κήπος" loading="lazy"></div>
+      <h3>Κήπος &amp; πισίνα</h3>
+      <ul class="card-list">
+        <li>Ιδιωτική πισίνα με χώρο ηλιοθεραπείας</li>
+        <li>Πολύ μεγάλη σκεπαστή βεράντα</li>
+        <li>Υπαίθρια τραπεζαρία κάτω από τη μουριά</li>
+        <li>Αιώρα και πέργκολα δίπλα στην πισίνα</li>
+        <li>Σκιερά δέντρα και μεσογειακά αρωματικά φυτά</li>
+      </ul>
+      <button class="btn-line" type="button">Φωτογραφίες</button>
+    </article>
+    <article class="card reveal" data-open="first">
+      <div class="card-img"><img src="images/gallery/first-01.jpg" alt="Υπνοδωμάτιο στον πρώτο όροφο" loading="lazy"></div>
+      <h3>Πρώτος όροφος</h3>
+      <ul class="card-list">
+        <li>Υπνοδωμάτιο 3 με μπαλκόνι προς τον κήπο</li>
+        <li>Υπνοδωμάτια 4 και 5</li>
+        <li>Δύο κρεβάτια σε κάθε υπνοδωμάτιο</li>
+        <li>Μπάνιο 3 με ντουζιέρα και μπανιέρα</li>
+      </ul>
+      <button class="btn-line" type="button">Φωτογραφίες</button>
+    </article>
+  </div>
+</section>
+
+<section class="gallery-sec" id="gallery">
+  <div class="wrap">
+    <h2 class="reveal">Μια ματιά στη Zen Villa</h2>
+    <div class="tabs reveal" role="group" aria-label="Φωτογραφίες">
+      <button type="button" data-tab="garden">Κήπος &amp; πισίνα</button>
+      <button type="button" data-tab="ground">Ισόγειο</button>
+      <button type="button" data-tab="first">Πρώτος όροφος</button>
+    </div>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section class="loc-sec" id="location">
+  <h2 class="loc-title reveal">Σχινιάς</h2>
+  <div class="loc-grid">
+    <figure class="loc-img reveal-img"><img src="images/villa-view.jpg" alt="Η βίλα και η πισίνα μέσα στα πεύκα" loading="lazy"></figure>
+    <div class="loc-text">
+      <p class="loc-sub reveal">Ησυχία, θάλασσα και φύση</p>
+      <p class="reveal">Η βίλα βρίσκεται σε μια ήσυχη γειτονιά, σε απόσταση περπατήματος από τον Εθνικό Δρυμό του Σχινιά, το Ολυμπιακό Κωπηλατοδρόμιο και μερικές από τις καλύτερες παραλίες της Αττικής.</p>
+      <p class="reveal">Είναι το ιδανικό μέρος για να χαλαρώσετε στις διακοπές σας ή για να το κάνετε βάση και να εξερευνήσετε τα αξιοθέατα της Αθήνας και της γύρω περιοχής.</p>
+      <dl class="far reveal">
+        <div><dt>Παραλία</dt><dd>10 λεπτά με τα πόδια, 2 με το αυτοκίνητο</dd></div>
+        <div><dt>Αεροδρόμιο Αθηνών</dt><dd>40 λεπτά με το αυτοκίνητο</dd></div>
+        <div><dt>Αθήνα</dt><dd>1 ώρα με το αυτοκίνητο</dd></div>
+      </dl>
+      <p class="far-note reveal">Οι χρόνοι είναι κατά προσέγγιση.</p>
+      <a class="btn-line reveal" href="https://www.google.com/maps/dir/?api=1&amp;destination=38.1436603,24.0092665" target="_blank" rel="noopener">Οδηγίες πλοήγησης</a>
+    </div>
+  </div>
+  <div class="wrap around">
+    <h2 class="around-title reveal">Θάλασσα, φύση και ιστορία</h2>
+    <div class="around-grid">
+      <div class="around-item"><h3>Οι παραλίες του Σχινιά</h3><p>Μια από τις μεγαλύτερες αμμουδιές της Αττικής, με πεύκα ως το κύμα, ρηχά νερά για τα παιδιά και σημεία για windsurf και kitesurf.</p></div>
+      <div class="around-item"><h3>Ο Εθνικός Δρυμός</h3><p>Πευκόδασος, υγρότοπος και πουλιά. Ιδανικός για περπάτημα, τρέξιμο και ποδήλατο, λίγα βήματα από τη βίλα.</p></div>
+      <div class="around-item"><h3>Ολυμπιακό Κωπηλατοδρόμιο</h3><p>Ο χώρος των Ολυμπιακών Αγώνων του 2004 – για πρωινό περπάτημα ή τρέξιμο δίπλα στο νερό.</p></div>
+      <div class="around-item"><h3>Μαραθώνας &amp; Ραμνούς</h3><p>Ο Τύμβος του Μαραθώνα, το Μουσείο Μαραθωνίου Δρόμου και ο αρχαιολογικός χώρος του Ραμνούντα, κοντά στη βίλα.</p></div>
+      <div class="around-item"><h3>Ψαροταβέρνες στη θάλασσα</h3><p>Φρέσκο ψάρι και μεζέδες με θέα, στον Σχινιά και στα γύρω παραθαλάσσια χωριά.</p></div>
+      <div class="around-item"><h3>Μια μέρα στην Αθήνα</h3><p>Η Ακρόπολη, η Πλάκα και τα μουσεία της Αθήνας είναι μια εύκολη ημερήσια εκδρομή από τη βίλα.</p></div>
     </div>
   </div>
   <div class="wrap map reveal">
-    <iframe title="Χάρτης: Zen Villa Schinias" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=38.1436603,24.0092665&z=15&output=embed"></iframe>
-    <p class="address"><b>Zen Villa Schinias</b> · <span data-i18n="loc.address">Φαίδρας 11, Σχινιάς, 190 07 Αττική</span></p>
+    <iframe title="Χάρτης: Zen Villa Schinias" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=38.1436603,24.0092665&amp;z=15&amp;hl=el&amp;output=embed"></iframe>
+    <p class="address"><b>Zen Villa Schinias</b> · Φαίδρας 11, Σχινιάς, 190 07 Αττική</p>
   </div>
 </section>
 
 <section class="contact-sec" id="contact">
   <div class="contact-bg"></div>
   <div class="wrap center contact-inner">
-    <p class="kicker reveal" data-i18n="contact.eyebrow">Κράτηση & ερωτήσεις</p>
-    <h2 class="reveal" data-i18n="contact.title">Ρωτήστε μας ό,τι θέλετε!</h2>
-    <p class="reveal contact-lead" data-i18n="contact.lead">Για κράτηση ή για οποιαδήποτε ερώτηση, επικοινωνήστε απευθείας μαζί μας – στείλτε μας μήνυμα στο WhatsApp, email ή πάρτε μας τηλέφωνο. Αν προτιμάτε, μπορείτε να κάνετε κράτηση και μέσω Airbnb ή Booking.</p>
+    <h2 class="reveal">Ρωτήστε μας ό,τι θέλετε!</h2>
+    <p class="reveal contact-lead">Στείλτε μας μήνυμα στο WhatsApp ή email, ή πάρτε μας τηλέφωνο. Αν προτιμάτε, κλείστε μέσω Airbnb ή Booking.</p>
     <div class="contact-actions reveal">
-      <a class="btn-dark wa-book" href="#" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn-line contact-email" href="#"><span>Email</span></a>
-      <a class="btn-line contact-phone" href="#"><span data-i18n="cta.call">Τηλέφωνο</span></a>
-      <a class="btn-line btn-airbnb airbnb-link" href="#" target="_blank" rel="noopener"><span data-i18n="cta.airbnb">Κράτηση στο Airbnb</span></a>
-      <a class="btn-line btn-booking booking-link" href="#" target="_blank" rel="noopener"><span data-i18n="cta.booking">Κράτηση στο Booking</span></a>
+      <a class="btn-dark contact-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
     </div>
     <div class="contact-rows reveal">
-      <a class="contact-phone" href="#"><small data-i18n="cta.call">Τηλέφωνο</small><span class="phone-num"></span></a>
+      <a class="contact-phone" href="#"><small>Τηλέφωνο</small><span class="phone-num"></span></a>
       <a class="contact-email" href="#"><small>Email</small><span class="email-addr"></span></a>
       <a class="instagram-link" href="#" target="_blank" rel="noopener"><small>Instagram</small><span>@zenvillaschinias</span></a>
     </div>
     <a class="airbnb-badge airbnb-link reveal" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 1.5c-1.6 0-2.8 1-3.8 2.9L4.9 18.9c-.9 1.8-1.3 3.1-1.3 4.3 0 3.9 3 7 6.8 7 2.2 0 4-1 5.6-2.8 1.6 1.8 3.4 2.8 5.6 2.8 3.8 0 6.8-3.1 6.8-7 0-1.2-.4-2.5-1.3-4.3L19.8 4.4c-1-1.9-2.2-2.9-3.8-2.9Zm0 22.2c-1.4-1.8-2.4-3.6-2.4-5.1 0-1.4.9-2.3 2.4-2.3s2.4.9 2.4 2.3c0 1.5-1 3.3-2.4 5.1Zm5.6 4.3c-1.5 0-2.8-.8-4.2-2.3 1.9-2.4 3.1-4.7 3.1-7 0-2.6-1.9-4.4-4.5-4.4s-4.5 1.8-4.5 4.4c0 2.3 1.2 4.6 3.1 7-1.4 1.5-2.7 2.3-4.2 2.3-2.6 0-4.7-2.1-4.7-4.8 0-.9.3-1.9 1-3.4l7.3-14.5c.7-1.3 1.3-1.8 2-1.8s1.3.5 2 1.8l7.3 14.5c.7 1.5 1 2.5 1 3.4 0 2.7-2.1 4.8-4.7 4.8Z"/></svg>
-      <span><small data-i18n="air.k">Προτιμάτε το Airbnb; Κλείστε και από εκεί</small><b>Airbnb</b></span>
-      <em data-i18n="air.l">Κράτηση στο Airbnb →</em>
+      <span><small>Προτιμάτε το Airbnb; Κλείστε και από εκεί</small><b>Airbnb</b></span>
+      <em>Κράτηση στο Airbnb →</em>
     </a>
     <a class="airbnb-badge booking-badge booking-link reveal" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="currentColor"/><text x="16" y="23" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#fff">B.</text></svg>
-      <span><small data-i18n="bk.k">Προτιμάτε το Booking; Κλείστε και από εκεί</small><b>Booking.com</b></span>
-      <em data-i18n="bk.l">Κράτηση στο Booking →</em>
+      <span><small>Προτιμάτε το Booking; Κλείστε και από εκεί</small><b>Booking.com</b></span>
+      <em>Κράτηση στο Booking →</em>
     </a>
   </div>
 </section>
+</main>
 
 <footer class="footer">
   <div class="footer-mark"><span>Zen Villa</span></div>
   <div class="footer-row">
-    <p>© <span id="year"></span> Zen Villa Schinias · <span data-i18n="footer.addr">Φαίδρας 11, Σχινιάς, 190 07 Αττική</span> · <span data-i18n="footer.ama">ΑΜΑ</span> 00000331258</p>
+    <p>© <span id="year"></span> Zen Villa Schinias · <span>Φαίδρας 11, Σχινιάς, 190 07 Αττική</span> · <span>ΑΜΑ</span> 00000331258</p>
     <p class="social"><a class="instagram-link" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4Zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8Zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg></a><a class="contact-whatsapp" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg></a></p>
   </div>
 </footer>
 
 <a class="wa-float contact-whatsapp" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg></a>
 
-<div class="lightbox" id="lightbox" hidden>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Φωτογραφίες" hidden>
   <button class="lb-btn lb-close" type="button" aria-label="Κλείσιμο">×</button>
   <button class="lb-btn lb-prev" type="button" aria-label="Προηγούμενη">←</button>
   <figure><img alt=""><figcaption></figcaption></figure>
   <button class="lb-btn lb-next" type="button" aria-label="Επόμενη">→</button>
 </div>
 
-<script src="js/config.js?v=20261208f"></script>
-<script src="js/main.js?v=20261208g"></script>
+<script src="js/config.js?v=20270102"></script>
+<script src="js/main.js?v=20270102"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/day.js?v=20270102"></script>
 </body>
 </html>
