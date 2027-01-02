@@ -233,7 +233,7 @@
 
       // Open WhatsApp / the mail app straight from the click, or the browser may block it.
       if (via === "wa" && C.whatsapp) window.open("https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-      if (via === "mail" && C.email) window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+      if (via === "mail" && C.email) window.location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text.replace(/\n/g, "\r\n"));
 
       // Copy to the villa's inbox in the background (Web3Forms), when a key is set in config.js.
       if (C.formKey) {
@@ -242,8 +242,8 @@
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
             access_key: C.formKey, subject, from_name: "Zen Villa – site", replyto: d.email,
-            "Άφιξη": d.checkin, "Αναχώρηση": d.checkout, "Βράδια": d.nights, "Άτομα": d.guests,
-            "Όνομα": d.name, "Τηλέφωνο": d.phone, "Email": d.email, "Μήνυμα": d.message || "-",
+            // Plain field names, and the whole request as text in "message", so the email always shows it.
+            name: d.name, email: d.email, phone: d.phone, message: text,
           }),
         }).catch(() => {});
       }
