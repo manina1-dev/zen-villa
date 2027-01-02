@@ -30,7 +30,7 @@
     if (C.instagram) a.href = C.instagram; else a.remove();
   });
 
-  // ---------- Gallery (tabs) + lightbox ----------
+  // ---------- Gallery (tabs) ----------
   const G = C.galleries || {};
   const grid = document.getElementById("galleryGrid");
   const tabs = document.querySelectorAll("[data-tab]");
@@ -55,7 +55,7 @@
       const img = document.createElement("img");
       img.src = thumb(p); img.alt = cap(p) || "Zen Villa"; img.loading = "lazy";
       b.appendChild(img);
-      b.addEventListener("click", () => openLb(i));
+      b.addEventListener("click", () => openAlbum(list(), i));
       b.style.transitionDelay = (i % 4) * 0.08 + "s";
       grid.appendChild(b);
       if (window.__revealObs) window.__revealObs.observe(b); else b.classList.add("in");
@@ -69,40 +69,139 @@
   tabs.forEach((t) => t.addEventListener("click", () => selectGroup(t.dataset.tab)));
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => selectGroup(b.dataset.open, true)));
 
-  const lb = document.getElementById("lightbox");
-  const lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption");
-  let cur = 0, lbFrom = null;
-  function show(i) {
-    const L = list();
-    cur = (i + L.length) % L.length;
-    lbImg.src = full(L[cur]); lbImg.alt = cap(L[cur]);
-    lbCap.textContent = (cap(L[cur]) ? cap(L[cur]) + " · " : "") + `${cur + 1}/${L.length}`;
-  }
-  function openLb(i) { lbFrom = document.activeElement; show(i); lb.hidden = false; lb.querySelector(".lb-close").focus(); document.body.style.overflow = "hidden"; }
-  function closeLb() { lb.hidden = true; document.body.style.overflow = ""; if (lbFrom) lbFrom.focus({ preventScroll: true }); }
-  lb.querySelector(".lb-close").addEventListener("click", closeLb);
-  lb.querySelector(".lb-prev").addEventListener("click", (e) => { e.stopPropagation(); show(cur - 1); });
-  lb.querySelector(".lb-next").addEventListener("click", (e) => { e.stopPropagation(); show(cur + 1); });
-  lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
-  document.addEventListener("keydown", (e) => {
-    if (lb.hidden) return;
-    if (e.key === "Escape") closeLb();
-    if (e.key === "Tab") { // stay inside the open photo
-      const b = [...lb.querySelectorAll("button")], i = b.indexOf(document.activeElement);
-      e.preventDefault(); b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
-    }
-    if (e.key === "ArrowLeft") show(cur - 1);
-    if (e.key === "ArrowRight") show(cur + 1);
-  });
-  let tx = null;
-  lb.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener("touchend", (e) => {
-    if (tx === null) return;
-    const dx = e.changedTouches[0].clientX - tx;
-    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
-    tx = null;
-  });
+  // ---------- Album viewer ----------
+  const openAlbum = (() => {
+    const $ = (id) => document.getElementById(id);
+    // The camera goes in through a door, a window or a detail of each photo (`door` in config.js) and the next photo opens there.
+    // Photos fill the whole screen. What does not fit is shown by a slow pan that ends at the door.
+    // Going back plays the same move in reverse. Buttons, swipe, a tap on either side or the keys also change photos.
+    const SLIDE_MS = 2000, WALK_S = 1.15; // πόση ώρα μένει κάθε φωτογραφία (λίγο παραπάνω όταν δεν χωράει ολόκληρη), και πόσο κρατάει η κίνηση προς την επόμενη (δευτερόλεπτα)
+    const box = $("lightbox"), stage = $("lbStage"), cap = $("lbCap"), play = $("lbPlay");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const src = full, en = lang === "en";
+    let [img, other] = stage.querySelectorAll("img"); // img = the photo on screen
+    let list = [], cur = 0, playing = false, timer = 0, move = null, pan = null, stay = SLIDE_MS, ask = 0;
 
+    const queue = () => { clearTimeout(timer); if (playing && !move && box.open && !document.hidden) timer = setTimeout(() => show(cur + 1, 1), stay); };
+    function setPlaying(on) {
+      playing = on;
+      play.textContent = on ? (en ? "Pause" : "Παύση") : (en ? "Play" : "Αυτόματα");
+      if (pan) pan.paused(!on);
+      queue();
+    }
+    const still = () => calm.matches || !window.gsap; // no motion: whole photo on a plain background, no pan
+    const mid = (d) => d || [.35, .35, .3, .3];
+    function views(el, d) { // size that fills the screen, and where the photo sits at the start and at the end (door in view) of its pan
+      const W = stage.clientWidth, H = stage.clientHeight, k = Math.max(W / el.naturalWidth, H / el.naturalHeight), w = el.naturalWidth * k, h = el.naturalHeight * k, [dx, dy, dw, dh] = mid(d);
+      const axis = (view, size, door) => { const min = view - size, end = Math.min(0, Math.max(min, view / 2 - door * size)); return [Math.abs(end) > Math.abs(end - min) ? 0 : min, end]; };
+      const [sx, ex] = axis(W, w, dx + dw / 2), [sy, ey] = axis(H, h, dy + dh / 2);
+      return { w, h, start: { x: sx, y: sy }, end: { x: ex, y: ey } };
+    }
+    const setAt = (el, v) => { el.at = v; el.style.transform = `translate(${v.x}px, ${v.y}px)`; };
+    function place(el, d, which) {
+      el.style.cssText = "";
+      if (still() || !el.naturalWidth) return;
+      const v = views(el, d);
+      el.style.width = v.w + "px"; el.style.height = v.h + "px";
+      setAt(el, v[which]);
+    }
+    function stop() { // freeze where we are; a half-finished move jumps to its end
+      clearTimeout(timer);
+      if (pan) { pan.kill(); pan = null; }
+      if (move) { move.kill(); move = null; const t = img.at; img.style.opacity = img.style.clipPath = ""; if (t) setAt(img, t); }
+      other.style.visibility = "hidden";
+    }
+    function rest(to) { // the photo is in place: pan across it, then wait for the next one
+      stay = SLIDE_MS;
+      if (!still() && img.naturalWidth) {
+        const v = views(img, list[cur].door), from = { ...img.at }, goal = v[to];
+        stay += Math.min(1600, 700 * (Math.abs(goal.x - from.x) / stage.clientWidth + Math.abs(goal.y - from.y) / stage.clientHeight));
+        const el = img;
+        pan = window.gsap.to(from, { ...goal, duration: stay / 1000, ease: "sine.inOut", onUpdate: () => setAt(el, { x: from.x, y: from.y }), onComplete: () => { pan = null; } });
+      }
+      queue();
+    }
+    const mix = (a, b, t) => a + (b - a) * t, grow = (a, b, t) => a * Math.pow(b / a, t);
+    function walk(near, far, door, back) { // near = the photo we leave through its door, far = the photo behind it
+      const W = stage.clientWidth, H = stage.clientHeight, aw = near.offsetWidth, ah = near.offsetHeight, bw = far.offsetWidth, bh = far.offsetHeight, n = { ...near.at }, f = far.at, [dx, dy, dw, dh] = mid(door);
+      const D = { w: aw * dw, h: ah * dh, x: aw * (dx + dw / 2), y: ah * (dy + dh / 2) }; // the door inside the near photo, x, y = centre
+      const c = { x: W / 2 - f.x, y: H / 2 - f.y }, S = Math.max(W / D.w, H / D.h); // c = centre of the far photo's view
+      near.style.zIndex = 1; far.style.zIndex = 2;
+      const draw = (t) => {
+        const w = grow(D.w, W, t), h = grow(D.h, H, t), s = Math.max(1, w / D.w, h / D.h), q = Math.max(w / W, h / H);
+        const k = S > 1.05 ? Math.min(1, (s - 1) / (S - 1)) : t, x = mix(n.x + D.x, W / 2, k), y = mix(n.y + D.y, H / 2, k);
+        near.style.transform = `translate(${x - D.x * s}px, ${y - D.y * s}px) scale(${s})`;
+        far.style.transform = `translate(${x - c.x * q}px, ${y - c.y * q}px) scale(${q})`;
+        far.style.opacity = Math.min(1, t * 5);
+        const l = c.x - w / 2 / q, u = c.y - h / 2 / q; // the opening, in the far photo's own pixels
+        far.style.clipPath = `inset(${u}px ${bw - l - w / q}px ${bh - u - h / q}px ${l}px)`;
+      };
+      const at = { t: back ? 1 : 0 };
+      draw(at.t);
+      move = window.gsap.timeline({ onComplete: () => { stop(); rest(back ? "start" : "end"); } });
+      const end = views(near, door).end, off = Math.max(Math.abs(end.x - n.x) / W, Math.abs(end.y - n.y) / H);
+      if (!back && off > .08) move.to(n, { x: end.x, y: end.y, duration: Math.min(.5, .2 + off * .2), ease: "power1.in", onUpdate: () => draw(0) }); // "next" was pressed before the door came into view
+      move.to(at, { t: back ? 0 : 1, duration: WALK_S, ease: "power2.inOut", onUpdate: () => draw(at.t) });
+    }
+    function show(i, dir) {
+      stop();
+      const n = (i + list.length) % list.length, from = list[cur], photo = list[n], turn = ++ask;
+      cur = n;
+      const put = () => {
+        if (turn !== ask || !box.open) return; // another photo was chosen while this one was loading
+        const text = photo[en ? "en" : "el"];
+        cap.textContent = `${text} · ${n + 1} / ${list.length}`;
+        const moving = dir && img.naturalWidth && other.naturalWidth && !still();
+        [img, other] = [other, img];
+        img.alt = text; other.alt = "";
+        place(img, photo.door, dir < 0 ? "end" : "start");
+        other.style.visibility = moving ? "" : "hidden";
+        if (moving) {
+          if (dir > 0) walk(other, img, from.door, false); else walk(img, other, photo.door, true);
+        } else {
+          if (!calm.matches && img.animate) img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
+          rest("end");
+        }
+        [1, -1].forEach((d) => { new Image().src = src(list[(n + d + list.length) % list.length]); });
+      };
+      const next = other;
+      let done = false;
+      const once = () => { if (!done) { done = true; put(); } };
+      const ready = () => { setTimeout(once, 300); if (next.decode) next.decode().then(once, once); else once(); }; // decode() can stall, so never wait for it alone
+      next.onload = ready; next.onerror = once;
+      next.src = src(photo);
+    }
+    box.addEventListener("close", () => { if (!box.open) document.body.style.overflow = ""; });
+    $("lbPrev").addEventListener("click", () => show(cur - 1, -1));
+    $("lbNext").addEventListener("click", () => show(cur + 1, 1));
+    $("lbClose").addEventListener("click", () => box.close());
+    play.addEventListener("click", () => setPlaying(!playing));
+    box.addEventListener("close", () => { if (!box.open) { stop(); } }); // "close" can arrive after the next group is already open
+    box.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(cur - 1, -1); if (e.key === "ArrowRight") show(cur + 1, 1); });
+    document.addEventListener("visibilitychange", queue);
+    let x0 = null, swiped = false;
+    box.addEventListener("touchstart", (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; swiped = false; }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 35) { swiped = true; show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
+    });
+    stage.addEventListener("click", (e) => { if (swiped) { swiped = false; return; } const d = e.clientX < innerWidth / 2 ? -1 : 1; show(cur + d, d); });
+    window.addEventListener("resize", () => { if (box.open) { stop(); place(img, list[cur].door, "start"); rest("end"); } });
+
+    return (photos, i) => {
+      list = photos; cur = i;
+      img.removeAttribute("src"); other.removeAttribute("src"); cap.textContent = "";
+      document.body.style.overflow = "hidden";
+      box.showModal(); play.focus(); setPlaying(!calm.matches); show(i, 0);
+    };
+  })();
+
+  const tourBtn = document.getElementById("tourBtn");
+  const everything = Object.values(G).flat();
+  const tour = (C.tour || []).map((id) => everything.find((p) => p.src === id)).filter(Boolean);
+  tourBtn.querySelector("small").textContent = `${tour.length} ${lang === "en" ? "photos" : "φωτογραφίες"}`;
+  tourBtn.addEventListener("click", () => openAlbum(tour, 0));
 
   // ---------- Availability calendar + booking request (data/availability.json, synced from Airbnb) ----------
   const calMonths = document.getElementById("calMonths");
